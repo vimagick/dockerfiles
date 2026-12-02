@@ -1,0 +1,167 @@
+log:
+  loglevel: warning
+  access: /var/log/xray/access.log
+  error: /var/log/xray/error.log
+
+stats: {}
+
+api:
+  tag: api
+  services:
+    - StatsService
+
+inbounds:
+
+  # https://deepwiki.com/v2ray/v2ray-core/3.2-vless-protocol
+  - port: 443
+    listen: 0.0.0.0
+    protocol: vless
+    settings:
+      clients:
+        - id: 00000000-0000-0000-0000-000000000000 # xray uuid
+          level: 0
+          email: alice@example.com
+          flow: xtls-rprx-vision
+      decryption: none
+    streamSettings:
+      network: tcp
+      security: reality
+      realitySettings:
+        show: false
+        dest: google.com:443
+        xver: 0
+        serverNames:
+          - google.com
+          - www.google.com
+        privateKey: kHmWaMRmZ39pngPSEG1LTiKRKLdA_mf266aMxfOo31c # xray x25519
+        shortIds:
+          - 271e8fcc3a4768bc # openssl rand -hex 8
+    sniffing:
+      enabled: true
+      destOverride:
+        - http
+        - tls
+
+  - port: 443
+    listen: 0.0.0.0
+    protocol: hysteria
+    settings:
+      version: 2
+      clients:
+        - auth: 00000000-0000-0000-0000-000000000000 # xray uuid
+          email: alice@example.com
+          level: 0
+    streamSettings:
+      network: hysteria
+      security: tls
+      tlsSettings:
+        alpn:
+          - h3
+        minVersion: "1.3"
+        maxVersion: "1.3"
+        certificates:
+            certificateFile: /path/to/server.crt
+            keyFile: /path/to/server.key
+      hysteriaSettings:
+        version: 2
+        udpIdleTimeout: 60
+
+# - port: 8443
+#   protocol: vless
+#   settings:
+#     clients:
+#       - id: 00000000-0000-0000-0000-000000000000
+#         level: 0
+#         email: alice@example.com
+#     decryption: none
+#   streamSettings:
+#     network: tcp
+#     security: tls
+#     tlsSettings:
+#       alpn:
+#         - http/1.1
+#         - h2
+#     certificates:
+#       - certificateFile: /path/to/server.crt
+#         keyFile: /path/to/server.key
+#   sniffing:
+#     enabled: true
+#     destOverride:
+#       - http
+#       - tls
+
+# # https://www.v2ray.com/chapter_02/protocols/shadowsocks.html
+# - port: 8388
+#   protocol: shadowsocks
+#   settings:
+#     method: chacha20-ietf-poly1305
+#     password: ******
+#     network: tcp,udp
+#     level: 0
+#     email: alice@example.com
+#   sniffing:
+#     enabled: true
+#     destOverride:
+#       - http
+#       - tls
+
+  # https://guide.v2fly.org/advanced/traffic.html
+  - port: 8080
+    listen: 0.0.0.0
+    protocol: dokodemo-door
+    settings:
+      address: 127.0.0.1
+    tag: api
+
+# https://www.v2ray.com/chapter_02/04_dns.html
+dns:
+  servers:
+    - https+local://1.1.1.1/dns-query
+
+# https://www.v2ray.com/chapter_02/policy.html
+policy:
+  levels:
+    "0":
+      statsUserUplink: true
+      statsUserDownlink: true
+  system:
+    statsInboundUplink: true
+    statsInboundDownlink: true
+    statsOutboundUplink: true
+    statsOutboundDownlink: true
+
+# https://www.v2ray.com/chapter_02/02_protocols.html
+outbounds:
+  - tag: direct
+    protocol: freedom
+    settings: {}
+
+  - tag: blocked
+    protocol: blackhole
+    settings: {}
+
+  - tag: dns-out
+    protocol: dns
+    settings: {}
+
+# https://www.v2ray.com/chapter_02/03_routing.html
+routing:
+  domainStrategy: AsIs
+  rules:
+    - type: field
+      port: 53
+      outboundTag: dns-out
+
+    - type: field
+      inboundTag:
+        - api
+      outboundTag: api
+
+    - type: field
+      domain:
+        - geosite:netflix
+      outboundTag: blocked
+
+    - type: field
+      network: tcp,udp
+      outboundTag: direct

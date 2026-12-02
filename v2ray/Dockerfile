@@ -20,6 +20,7 @@ RUN set -xe \
  && unzip -j v2ray.zip 'v2ray' -d /usr/local/bin \
  && unzip -j v2ray.zip '*.dat' -d $V2RAY_LOCATION_ASSET \
  && unzip -j v2ray.zip '*.json' -d $V2RAY_LOCATION_CONFIG \
+ && v2ray version \
  && rm v2ray.zip \
  && apk del curl unzip
 

@@ -1,0 +1,12 @@
+services:
+  xray:
+    image: easypi/xray
+    command: xray run -c /etc/xray/config.yaml
+    ports:
+      - "443:443/tcp"
+      - "443:443/udp"
+      - "8080:8080/tcp"
+    volumes:
+      - ./data/etc:/etc/xray
+      - ./data/log:/var/log/xray
+    restart: unless-stopped

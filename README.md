@@ -300,6 +300,7 @@ A collection of delicious docker recipes.
 - [x] tor
 - [x] v2ray :cn:
 - [x] wireproxy
+- [x] xray :cn:
 
 ## VPN
 
