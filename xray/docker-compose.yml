@@ -9,4 +9,6 @@ services:
     volumes:
       - ./data/etc:/etc/xray
       - ./data/log:/var/log/xray
+    environment:
+      - XRAY_LOCATION_CERT=/etc/xray
     restart: unless-stopped
