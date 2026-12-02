@@ -10,6 +10,7 @@ ARG XRAY_VERSION
 
 # https://xtls.github.io/en/config/env.html
 ENV XRAY_LOCATION_ASSET=/usr/local/share/xray
+ENV XRAY_LOCATION_CONFIG=/etc/xray
 
 RUN set -xe \
  && XRAY_ARCH=$(echo $TARGETPLATFORM | sed -e 's@linux/amd64@64@' \

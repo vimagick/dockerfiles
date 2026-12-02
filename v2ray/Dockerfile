@@ -8,6 +8,7 @@ MAINTAINER EasyPi Software Foundation
 ARG TARGETPLATFORM
 ARG V2RAY_VERSION
 
+# https://www.v2fly.org/config/env.html
 ENV V2RAY_LOCATION_ASSET=/usr/local/share/v2ray
 ENV V2RAY_LOCATION_CONFIG=/etc/v2ray
 
