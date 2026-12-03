@@ -26,4 +26,4 @@ jobs:
           context: 'hydra'
           image_name: 'easypi/hydra'
           version_arg: 'HYDRA_VERSION'
-          version_value: 'v9.7'
+          version_value: 'v9.9'
