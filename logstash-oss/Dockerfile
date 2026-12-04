@@ -9,5 +9,10 @@
 ARG LOGSTASH_OSS_VERSION
 FROM docker.elastic.co/logstash/logstash-oss:${LOGSTASH_OSS_VERSION}
 ARG LOGSTASH_OUTPUT_OPENSEARCH_VERSION
+
 USER logstash
-RUN /usr/share/logstash/bin/logstash-plugin install --version ${LOGSTASH_OUTPUT_OPENSEARCH_VERSION} logstash-output-opensearch
+
+RUN LS_JAVA_OPTS="-Xms512m -Xmx2g" \
+    /usr/share/logstash/bin/logstash-plugin install \
+    --version ${LOGSTASH_OUTPUT_OPENSEARCH_VERSION} \
+    logstash-output-opensearch
