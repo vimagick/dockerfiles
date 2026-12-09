@@ -6,6 +6,7 @@ After=network-online.target
 DynamicUser=yes
 ExecStart=/usr/local/bin/frpc -c /etc/frp/frpc.toml
 ExecReload=/usr/local/bin/frpc reload -c /etc/frp/frpc.toml
+LogsDirectory=frp
 LimitNOFILE=65536
 RestartSec=5
 Restart=always

@@ -15,6 +15,11 @@ webServer.port = 7400
 webServer.user = "admin"
 webServer.password = "admin"
 
+log.to = "/var/log/frp/frpc.log"
+log.level = "info"
+log.maxDays = 3
+log.disablePrintColor = true
+
 [[proxies]]
 
 name = "ssh"

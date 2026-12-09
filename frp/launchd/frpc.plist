@@ -8,7 +8,7 @@
     <array>
       <string>/usr/local/bin/frpc</string>
       <string>-c</string>
-      <string>/usr/local/etc/frp/frpc.ini</string>
+      <string>/usr/local/etc/frp/frpc.toml</string>
     </array>
     <key>KeepAlive</key>
     <true/>

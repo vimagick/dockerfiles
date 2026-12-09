@@ -16,7 +16,15 @@ webServer.password = "admin"
 auth.method = "token"
 auth.token = "12345678"
 
-enablePrometheus = true
+metricsServer.addr = "0.0.0.0"
+metricsServer.port = 7501
+metricsServer.user = "monitor"
+metricsServer.password = "hackme"
+
+log.to = "/opt/frp/log/frps.log"
+log.level = "info"
+log.maxDays = 3
+log.disablePrintColor = true
 
 allowPorts = [
   { single = 2222 },

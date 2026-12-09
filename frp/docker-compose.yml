@@ -2,9 +2,10 @@ services:
   frps:
     image: easypi/frp
     volumes:
-      - ./data:/opt/frp/etc
+      - ./data/etc:/opt/frp/etc
+      - ./data/log:/opt/frp/log
     healthcheck:
-      test: ["CMD", "curl", "-f", "-u", "admin:admin", "http://127.0.0.1:7500/healthz"]
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:7501/healthz"]
       interval: 1m
       timeout: 5s
     network_mode: host
