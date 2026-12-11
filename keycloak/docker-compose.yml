@@ -1,0 +1,39 @@
+services:
+
+  keycloak:
+    image: keycloak/keycloak:26.8
+    command: start
+    ports:
+      - "8080:8080"
+    environment:
+      # Admin account (Keycloak 26+ recommends this variable name)
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      # Database configuration
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: keycloak
+      # Reverse proxy core configuration
+      KC_PROXY_HEADERS: xforwarded
+      KC_HOSTNAME: https://sso.example.com
+      KC_HTTP_ENABLED: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:19-alpine
+    volumes:
+      - ./data:/var/lib/postgresql
+    environment:
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: keycloak
+      POSTGRES_DB: keycloak
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
