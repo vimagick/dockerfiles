@@ -19,7 +19,7 @@ RUN set -xe \
     && mkdir -p /tmp/xk \
     && curl -fsSL "${XK_URL}" -o /tmp/xk/xk.zip \
     && unzip -q /tmp/xk/xk.zip -d /tmp/xk \
-    && cp /tmp/xk/Xray-knife-linux*/xray-knife /usr/local/bin/ \
+    && cp /tmp/xk/xray-knife /usr/local/bin/ \
     && chmod +x /usr/local/bin/xray-knife \
     && xray-knife --version \
     && rm -rf /tmp/xk \
