@@ -1,0 +1,9 @@
+services:
+  xray-knife:
+    image: easypi/xray-knife
+    command: ["webui", "--port", "8080"]
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/root/.xray-knife
+    restart: unless-stopped
